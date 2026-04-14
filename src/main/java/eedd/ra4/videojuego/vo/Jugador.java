@@ -10,18 +10,22 @@ package eedd.ra4.videojuego.vo;
  * 
  */
 public class Jugador extends Personaje {
-    public int experiencia;
+
+	private static final int MULTIPLICADOR_DANIO  = 20;
+
+	private static final int MIN_EXPERIENCIA  = 100;
+	public int experiencia;
 
     public void ganarExperiencia(int puntos) {
         experiencia += puntos;
-        if (experiencia > 100) {
+        if (experiencia > MIN_EXPERIENCIA ) {
             nivel++;
             experiencia = 0;
         }
     }
     
-    public void ataqueEspecial(Enemigo enemigo) {
-        int danio = nivel * 20;
-        enemigo.vida -= danio;
+    public void ataqueEspecial(Personaje objetivo) {
+        int danio = nivel * MULTIPLICADOR_DANIO;
+        objetivo.vida -= danio;
     }
 }

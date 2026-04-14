@@ -9,13 +9,18 @@ package eedd.ra4.videojuego.vo;
  * 
  * 
  */
-public class Personaje {
+public class Personaje implements IAtacable {
     public String nombre;
     public int vida;
     public int nivel;
     
-    public void atacar(Personaje objetivo) {
+    @Override
+	public void atacar(Personaje objetivo) {
         int danio = nivel * 10;
-        objetivo.vida -= danio;
+        aplicarDanio(objetivo, danio);
     }
+
+	private void aplicarDanio(Personaje objetivo, int danio) {
+		objetivo.vida -= danio;
+	}
 }
